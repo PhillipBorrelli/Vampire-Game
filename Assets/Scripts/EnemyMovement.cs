@@ -6,12 +6,14 @@ public class EnemyMovement : MonoBehaviour
     [SerializeField] float patrolDistance = 3f;
 
     Rigidbody2D rb;
+    SpriteRenderer spriteRenderer;
     float startingPosition;
     int direction = 1;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         startingPosition = transform.position.x;
     }
 
@@ -27,6 +29,8 @@ public class EnemyMovement : MonoBehaviour
         {
             direction = 1;
         }
+
+        spriteRenderer.flipX = direction > 0;
 
         rb.linearVelocity = new Vector2(
             direction * moveSpeed,

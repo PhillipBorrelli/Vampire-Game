@@ -9,6 +9,7 @@ public class PlayerMovement : MonoBehaviour
     Rigidbody2D rb;
     float horizontalInput;
     bool isFlying;
+    bool isKnockedBack;
 
     void Start()
     {
@@ -39,21 +40,37 @@ public class PlayerMovement : MonoBehaviour
     }
 
     void FixedUpdate()
-{
-    float verticalVelocity = rb.linearVelocity.y;
-
-    if (isFlying)
     {
-        verticalVelocity = flySpeed;
-    }
-    else if (verticalVelocity > 0)
-    {
-        verticalVelocity = 0;
+        if (isKnockedBack)
+        {
+            return;
+        }
+
+        float verticalVelocity = rb.linearVelocity.y;
+
+        if (isFlying)
+        {
+            verticalVelocity = flySpeed;
+        }
+        else if (verticalVelocity > 0)
+        {
+            verticalVelocity = 0;
+        }
+
+        rb.linearVelocity = new Vector2(
+            horizontalInput * moveSpeed,
+            verticalVelocity
+        );
     }
 
-    rb.linearVelocity = new Vector2(
-        horizontalInput * moveSpeed,
-        verticalVelocity
-    );
-}
+    public void StartKnockback()
+    {
+        isKnockedBack = true;
+        Invoke(nameof(EndKnockback), 0.3f);
+    }
+
+    void EndKnockback()
+    {
+        isKnockedBack = false;
+    }
 }
