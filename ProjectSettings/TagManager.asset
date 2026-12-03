@@ -44,8 +44,16 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+<<<<<<< Updated upstream
   m_RenderingLayers:
   - Default
   - BackGround
   - player
+=======
+  - name: platform
+    uniqueID: 1605178621
+    locked: 0
+  m_RenderingLayers:
+  - Default
+>>>>>>> Stashed changes
   m_MigratedRenderPipelines: []
