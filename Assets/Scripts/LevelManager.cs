@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
@@ -32,5 +33,10 @@ public class LevelManager : MonoBehaviour
     void UpdateCounter()
     {
         zombieCounterText.text = "Zombies Remaining: " + zombiesRemaining;
+    }
+
+    public void LoadLevel1()
+    {
+        SceneManager.LoadScene("SampleScene");
     }
 }
