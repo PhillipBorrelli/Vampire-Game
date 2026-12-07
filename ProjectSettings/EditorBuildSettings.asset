@@ -12,14 +12,14 @@ EditorBuildSettings:
     path: Assets/Scenes/StartMenu.unity
     guid: eebf16b0d71d7d44485c32d3d4a77aaf
   - enabled: 1
-    path: Assets/Scenes/GameOver.unity
-    guid: 8a048d91bd00e1040b9f38a2d68ec364
-  - enabled: 1
     path: Assets/Scenes/Level 1.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
   - enabled: 1
     path: Assets/Scenes/Level 2.unity
     guid: 160175717be150d479caa9ccaf58c34c
+  - enabled: 1
+    path: Assets/Scenes/GameOver.unity
+    guid: 8a048d91bd00e1040b9f38a2d68ec364
   - enabled: 1
     path: Assets/Scenes/WinScreen.unity
     guid: 159778e1c6959bd4d97be5a96927cbd0
