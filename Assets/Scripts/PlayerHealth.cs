@@ -55,6 +55,36 @@ public class PlayerHealth : MonoBehaviour
         isInvulnerable = false;
     }
 
+    public void TakeHazardDamage(int damage, Transform hazard)
+    {
+        if (isInvulnerable)
+        {
+            return;
+        }
+
+        currentHealth -= damage;
+
+        Debug.Log("Player Health: " + currentHealth);
+
+        float knockbackDirection = Mathf.Sign(
+            transform.position.x - hazard.position.x
+        );
+
+        rb.linearVelocity = new Vector2(
+            knockbackDirection * 3f,
+            4f
+        );
+
+        GetComponent<PlayerMovement>().StartKnockback();
+
+        StartCoroutine(DamageCooldown());
+
+        if (currentHealth <= 0)
+        {
+            Die();
+        }
+    }
+
     void Die()
     {
         SceneManager.LoadScene("GameOver");
