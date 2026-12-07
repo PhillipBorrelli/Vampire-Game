@@ -186,3 +186,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4de92a9b61f294cab05415cc364552, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+  deathSound: {fileID: 8300000, guid: ebe9eeaf08081484b9289c0eb8f570ef, type: 3}
+  deathEffect: {fileID: 4512288416498303926, guid: f175007e53a45b54d96f7c9a3bcf89f2, type: 3}

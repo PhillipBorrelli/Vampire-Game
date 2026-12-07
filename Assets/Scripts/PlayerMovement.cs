@@ -5,6 +5,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] float flySpeed = 7f;
+    [SerializeField] bool canFly = true;
 
     Rigidbody2D rb;
     float horizontalInput;
@@ -35,7 +36,10 @@ public class PlayerMovement : MonoBehaviour
                 horizontalInput = 1f;
             }
 
-            isFlying = Keyboard.current.spaceKey.isPressed;
+            if (canFly)
+            {
+                isFlying = Keyboard.current.spaceKey.isPressed;
+            }
         }
     }
 
@@ -48,11 +52,11 @@ public class PlayerMovement : MonoBehaviour
 
         float verticalVelocity = rb.linearVelocity.y;
 
-        if (isFlying)
+        if (canFly && isFlying)
         {
             verticalVelocity = flySpeed;
         }
-        else if (verticalVelocity > 0)
+        else if (canFly && verticalVelocity > 0)
         {
             verticalVelocity = 0;
         }
